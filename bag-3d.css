@@ -1,0 +1,239 @@
+/* PathBridge 3D Experience Layer (purely additive, non-blocking) */
+
+html.pb-intro-locked {
+  overflow: hidden !important;
+  scrollbar-gutter: stable;
+}
+
+/* Stack main content above ambient fixed WebGL canvas, below sticky header */
+main#main {
+  position: relative;
+  z-index: 2;
+}
+
+/* Single shared full-viewport WebGL canvas: never interactive, never focusable */
+#pb-webgl-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+  display: block;
+  opacity: 0;
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#pb-webgl-canvas.is-active {
+  opacity: 1;
+}
+
+#pb-webgl-canvas.is-intro {
+  z-index: 400;
+  opacity: 1;
+}
+
+/* Intro cream/dark backdrop covering viewport during first-visit animation */
+#pb-intro-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 399;
+  pointer-events: none;
+  background:
+    radial-gradient(64% 58% at 50% 48%, var(--bg-tint) 0%, transparent 72%),
+    var(--bg);
+  opacity: 1;
+  will-change: clip-path, opacity;
+}
+
+/* Visible, keyboard-focusable Skip Intro UI layer above canvas */
+#pb-intro-ui {
+  position: fixed;
+  top: max(18px, env(safe-area-inset-top, 18px));
+  right: max(18px, env(safe-area-inset-right, 18px));
+  z-index: 420;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pb-intro-chip {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 720px) {
+  .pb-intro-chip {
+    display: inline-flex;
+  }
+}
+
+#pb-skip-intro {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font: 700 13px/1 var(--font-sans);
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+#pb-skip-intro:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+#pb-skip-intro:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+
+/* Seamless hero handoff: keep static image layout box to avoid CLS; fade bitmap when 3D is live */
+html.pb-3d-ready .scene-stage {
+  background: transparent;
+}
+
+html.pb-3d-ready .scene-stage img {
+  opacity: 0;
+  transition: opacity 320ms var(--ease-out);
+}
+
+html.pb-3d-ready .scene-tags {
+  position: relative;
+  z-index: 3;
+}
+
+/* Gentle entrance after section switch pass-through */
+.pb-section-enter {
+  animation: pb-section-ease 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pb-section-ease {
+  from {
+    opacity: 0.55;
+    transform: translateY(8px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Bridge Motif spanning the 3 steps in #guide */
+#guide {
+  position: relative;
+}
+
+.pb-bridge-wrap {
+  position: relative;
+}
+
+.pb-bridge-svg {
+  position: absolute;
+  left: 6%;
+  width: 88%;
+  top: 26px;
+  height: 58px;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+  opacity: 0.9;
+}
+
+.pb-bridge-track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+  stroke-dasharray: 5 6;
+}
+
+.pb-bridge-draw {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.pb-bridge-pier {
+  fill: var(--primary);
+  opacity: 0.5;
+}
+
+#guide .steps {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 900px) {
+  .pb-bridge-svg {
+    left: 22px;
+    top: 24px;
+    width: 26px;
+    height: calc(100% - 48px);
+  }
+}
+
+/* CSS 3D Card Tilt for "How it works" steps and opportunity cards */
+.pb-tilt-enabled #guide .steps li,
+.pb-tilt-enabled #cards article {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transform: perspective(920px) rotateX(var(--pb-rx, 0deg)) rotateY(var(--pb-ry, 0deg)) translateY(var(--pb-ty, 0px));
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms var(--ease-out);
+}
+
+.pb-tilt-enabled #guide .steps li.is-tilting,
+.pb-tilt-enabled #cards article.is-tilting,
+.pb-tilt-enabled #guide .steps li:focus-within,
+.pb-tilt-enabled #cards article:focus-within {
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-border);
+}
+
+.pb-tilt-enabled #guide .steps li:focus-within,
+.pb-tilt-enabled #cards article:focus-within {
+  --pb-ty: -3px;
+  --pb-rx: 1.5deg;
+}
+
+/* Respect reduced motion cleanly: hide 3D overlays and revert transforms */
+@media (prefers-reduced-motion: reduce) {
+  #pb-webgl-canvas,
+  #pb-intro-backdrop,
+  #pb-intro-ui,
+  .pb-bridge-svg {
+    display: none !important;
+  }
+
+  html.pb-3d-ready .scene-stage img {
+    opacity: 1 !important;
+  }
+
+  .pb-section-enter {
+    animation: none !important;
+  }
+
+  .pb-tilt-enabled #guide .steps li,
+  .pb-tilt-enabled #cards article {
+    transform: none !important;
+  }
+}
