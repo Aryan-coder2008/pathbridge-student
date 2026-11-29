@@ -2201,7 +2201,8 @@ dialog .card-badges {
   .main-nav a {
     white-space: nowrap;
     flex: none;
-    padding: 8px 11px;
+    min-height: 44px;
+    padding: 9px 11px;
     font-size: 13px;
   }
 
@@ -2221,6 +2222,74 @@ dialog .card-badges {
   .ready-actions .button,
   .ready-actions .edit-link {
     width: 100%;
+  }
+}
+
+/* Fine-tune the existing layout for narrow phone screens without changing its visual language. */
+@media (max-width: 480px) {
+  .wrap {
+    width: min(1200px, calc(100% - 24px));
+  }
+
+  .brand {
+    gap: 8px;
+    font-size: 19px;
+  }
+
+  .theme-toggle {
+    min-height: 44px;
+    padding-inline: 11px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.35rem, 10.5vw, 3.1rem);
+    text-wrap: balance;
+  }
+
+  .lead,
+  .sub {
+    font-size: 16px;
+  }
+
+  .scope-item,
+  .activity,
+  .browse-panel {
+    padding: 16px;
+  }
+
+  .type-chips {
+    gap: 8px;
+  }
+
+  .chip-btn {
+    min-height: 44px;
+  }
+
+  .dialog-shell {
+    padding: 24px 18px 18px;
+  }
+
+  .dialog-footer {
+    flex-direction: column-reverse;
+  }
+
+  .dialog-footer > button,
+  .dialog-footer > a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .planner-meter-wrap {
+    min-width: 0;
+    flex-basis: 100%;
+  }
+
+  .card-actions > a,
+  .card-actions > button,
+  .saved-actions > a,
+  .saved-actions > button,
+  .plan-step .details-link {
+    min-height: 44px;
   }
 }
 
