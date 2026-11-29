@@ -2,10 +2,20 @@ const byId = id => document.getElementById(id);
 const themeToggle = byId("theme-toggle");
 const themeLabel = byId("theme-label");
 const themeMeta = document.querySelector('meta[name="theme-color"]');
+const paletteSelect = byId("palette");
+function syncBrowserColor() {
+  themeMeta.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+}
+paletteSelect.value = document.documentElement.dataset.palette || "forest";
+paletteSelect.addEventListener("change", () => {
+  document.documentElement.dataset.palette = paletteSelect.value;
+  syncBrowserColor();
+  try { localStorage.setItem("pathbridge-palette", paletteSelect.value); } catch {}
+});
 
 function setTheme(dark) {
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  if (themeMeta) themeMeta.setAttribute("content", dark ? "#0e2220" : "#faf8f3");
+  syncBrowserColor();
   themeToggle.setAttribute("aria-pressed", String(dark));
   if (themeLabel) themeLabel.textContent = dark ? "Light mode" : "Dark mode";
 }

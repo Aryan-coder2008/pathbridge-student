@@ -2103,8 +2103,59 @@ dialog .card-badges {
 }
 
 /* A solid masthead anchors the guide; an underline identifies the current view. */
+:root[data-palette="ocean"] {
+  --masthead: #193b56;
+  --bg: #f4f8fb;
+  --bg-subtle: #e8eff5;
+  --primary: #22567e;
+  --primary-btn: #22567e;
+  --primary-hover: #183e5c;
+  --primary-soft: #deedf8;
+  --primary-border: #adc9dc;
+  --bg-tint: #eaf2f9;
+}
+:root[data-palette="plum"] {
+  --masthead: #482b47;
+  --bg: #fbf6f9;
+  --bg-subtle: #f2e9ef;
+  --primary: #763c68;
+  --primary-btn: #763c68;
+  --primary-hover: #59294e;
+  --primary-soft: #f3e2ed;
+  --primary-border: #d7b5cc;
+  --bg-tint: #f6eaf2;
+}
+:root[data-theme="dark"][data-palette="ocean"] {
+  --bg: #101e2b;
+  --bg-elevated: #192c3c;
+  --bg-subtle: #1e3446;
+  --primary: #9dd6ff;
+  --primary-btn: #295f86;
+  --primary-hover: #316f99;
+  --primary-soft: #203e56;
+  --primary-border: #486c85;
+  --bg-tint: #1c3448;
+  --line: #354d60;
+  --line-strong: #526e81;
+}
+:root[data-theme="dark"][data-palette="plum"] {
+  --bg: #221a23;
+  --bg-elevated: #342635;
+  --bg-subtle: #3e2d3d;
+  --primary: #efb6dd;
+  --primary-btn: #82466e;
+  --primary-hover: #954e7e;
+  --primary-soft: #4b3145;
+  --primary-border: #78556d;
+  --bg-tint: #402d3d;
+  --line: #523c50;
+  --line-strong: #745970;
+}
+.appearance-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.appearance-controls label { font-size: 13px; font-weight: 700; }
+.appearance-controls select { width: auto; min-height: 44px; padding: 6px 8px; }
 .site-header {
-  background: #153d34;
+  background: var(--masthead, #153d34);
   color: #fffaf1;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
