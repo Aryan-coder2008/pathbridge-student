@@ -11,7 +11,7 @@
   <script>
     try {
       const palette = localStorage.getItem("pathbridge-palette");
-      if (["ocean", "plum"].includes(palette)) document.documentElement.dataset.palette = palette;
+      if (["ocean", "plum", "amber", "rose", "slate"].includes(palette)) document.documentElement.dataset.palette = palette;
       if (localStorage.getItem("pathbridge-theme") === "dark") {
         document.documentElement.dataset.theme = "dark";
         document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#0e2220");
@@ -61,12 +61,18 @@
       </nav>
 
       <div class="appearance-controls">
-        <label for="palette">Palette</label>
-        <select id="palette">
+        <label class="palette-picker" for="palette">
+        <span class="sr-only">Colour palette</span>
+        <span class="palette-swatch" aria-hidden="true"></span>
+        <select id="palette" title="Change colour palette">
           <option value="forest">Forest</option>
           <option value="ocean">Ocean</option>
           <option value="plum">Plum</option>
+          <option value="amber">Amber</option>
+          <option value="rose">Rose</option>
+          <option value="slate">Slate</option>
         </select>
+        </label>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
         <svg class="theme-icon theme-icon-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
