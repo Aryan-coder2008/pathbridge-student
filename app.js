@@ -8,9 +8,18 @@ function syncBrowserColor() {
 }
 paletteSelect.value = document.documentElement.dataset.palette || "forest";
 paletteSelect.addEventListener("change", () => {
-  document.documentElement.dataset.palette = paletteSelect.value;
-  syncBrowserColor();
-  try { localStorage.setItem("pathbridge-palette", paletteSelect.value); } catch {}
+  const palette = paletteSelect.value;
+  function applyPalette() {
+    if (palette !== paletteSelect.value) return;
+    document.documentElement.dataset.palette = palette;
+    syncBrowserColor();
+    try { localStorage.setItem("pathbridge-palette", palette); } catch {}
+  }
+  if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.startViewTransition(applyPalette);
+  } else {
+    applyPalette();
+  }
 });
 
 function setTheme(dark) {

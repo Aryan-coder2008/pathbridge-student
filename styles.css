@@ -2103,6 +2103,20 @@ dialog .card-badges {
 }
 
 /* A solid masthead anchors the guide; an underline identifies the current view. */
+/* Reveal the freshly coloured page over its previous snapshot. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root) { animation-duration: 480ms; }
+  ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: palette-reveal 480ms cubic-bezier(.25,.7,.3,1) both;
+  }
+}
+@keyframes palette-reveal {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+
 :root[data-palette="ocean"] {
   --masthead: #193b56;
   --bg: #f4f8fb;
