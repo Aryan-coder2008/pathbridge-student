@@ -83,9 +83,8 @@ export const BAG_3D_CONFIG = {
     introDuration: 1.7,
     items: ["Scholarship", "Competition"],
     shadows: false,
-    maxDpr: 1.5,
-    segments: 2,
-    radialSegments: 12,
+    maxDpr: 2.5,
+    maxRenderPixels: 2_500_000,
   },
 };
 
@@ -188,10 +187,7 @@ async function initPathBridge3D() {
   if (reducedMotionQuery.matches) return;
 
   const isMobile = isMobileViewport();
-  const quality = {
-    segments: isMobile ? BAG_3D_CONFIG.mobile.segments : 3,
-    radialSegments: isMobile ? BAG_3D_CONFIG.mobile.radialSegments : 16,
-  };
+  const quality = { segments: 3, radialSegments: 16 };
 
   let renderer;
   const canvas = createSharedCanvas();
@@ -200,7 +196,7 @@ async function initPathBridge3D() {
     renderer = new THREE.WebGLRenderer({
       canvas,
       alpha: true,
-      antialias: !isMobile,
+      antialias: true,
       powerPreference: "high-performance",
       preserveDrawingBuffer: false,
     });
@@ -209,9 +205,20 @@ async function initPathBridge3D() {
     return;
   }
 
-  const maxDpr = isMobile ? BAG_3D_CONFIG.mobile.maxDpr : 2;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
-  renderer.setSize(window.innerWidth, window.innerHeight, false);
+  function resizeCanvas(width, height) {
+    const mobile = BAG_3D_CONFIG.mobile;
+    // Sharpen phone displays while bounding the cost of the full-screen buffer.
+    const maxDpr = isMobileViewport()
+      ? Math.min(mobile.maxDpr, Math.sqrt(mobile.maxRenderPixels / (width * height)))
+      : 2;
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, maxDpr);
+    renderer.setDrawingBufferSize(width, height, pixelRatio);
+    // Match the camera's viewport even as mobile browser bars expand or collapse.
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+  }
+
+  resizeCanvas(Math.max(1, window.innerWidth), Math.max(1, window.innerHeight));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;
   renderer.shadowMap.enabled = false;
@@ -957,13 +964,11 @@ async function initPathBridge3D() {
 
   function handleResize() {
     if (state.disposed || state.contextLost) return;
-    const w = window.innerWidth;
+    const w = Math.max(1, window.innerWidth);
     const h = Math.max(1, window.innerHeight);
-    const mobile = isMobileViewport();
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? BAG_3D_CONFIG.mobile.maxDpr : 2));
-    renderer.setSize(w, h, false);
+    resizeCanvas(w, h);
     markRectsDirty();
     refreshRectCache();
     state.snapFrames = 2;
