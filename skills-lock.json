@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "skills": {
+    "find-skills": {
+      "source": "registry:vercel-labs/find-skills",
+      "commit_sha": "2adcfe5a4cce0ce5f4d5547a997b2a161ec5d127",
+      "digest": "sha256:075fb7ca2cdcc2eb6c4766e5786fbb8adb0c51c558ceccefa6a0eddb16172474",
+      "agents": [
+        "codex"
+      ],
+      "mode": {
+        "codex": "canonical"
+      },
+      "computedHash": ""
+    },
+    "frontend-design": {
+      "source": "registry:anthropic/frontend-design",
+      "commit_sha": "9d2f1ae187231d8199c64b5b762e1bdf2244733d",
+      "digest": "sha256:8e19406d20f4c276658d4fafbd090ddfe8252b3574c5a7baea4a3a2b27399c9c",
+      "agents": [
+        "codex"
+      ],
+      "mode": {
+        "codex": "canonical"
+      },
+      "computedHash": ""
+    },
+    "pdf": {
+      "source": "registry:anthropic/pdf",
+      "commit_sha": "9d2f1ae187231d8199c64b5b762e1bdf2244733d",
+      "digest": "sha256:3d7e1eb4cb23a9acedd59de7842cb6bb63751e014124fca0872c8a7ea6ac0553",
+      "agents": [
+        "codex"
+      ],
+      "mode": {
+        "codex": "canonical"
+      },
+      "computedHash": ""
+    },
+    "web-design-guidelines": {
+      "source": "vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "sourceType": "github",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71"
+    }
+  }
+}
