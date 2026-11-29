@@ -14,6 +14,8 @@ FILES = {
     "/opportunities.js": ("opportunities.js", "text/javascript; charset=utf-8"),
     "/planner.js": ("planner.js", "text/javascript; charset=utf-8"),
     "/assets/student-pack.webp": ("assets/student-pack.webp", "image/webp"),
+    "/assets/student-pack-dark.webp": ("assets/student-pack-dark.webp", "image/webp"),
+    "/assets/pathbridge-scene.webp": ("assets/pathbridge-scene.webp", "image/webp"),
 }
 
 class Handler(BaseHTTPRequestHandler):

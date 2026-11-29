@@ -1,25 +1,25 @@
 // Year 6 includes the form's “Year 6 or above” category.
 const sampleOpportunities = [
   { title: "Curiosity Lab Grant", type: "Scholarship", description: "Plan a small experiment and outline how you would spend a materials grant.",
-    level: "School student", first: 11, last: 12, interests: ["Science","Technology"], deadline: "12 Feb 2027", label: "Demo listing" },
+    level: "School student", first: 11, last: 12, interests: ["Science", "Technology"], deadline: "12 Feb 2027", label: "Demo listing" },
   { title: "Young Illustrators Studio", type: "Learning program", description: "Tell a short story through a sequence of illustrated panels.",
     level: "School student", first: 11, last: 12, interests: ["Arts"], deadline: "18 Feb 2027", label: "Demo listing" },
   { title: "Neighbourhood Nature Journal", type: "Competition", description: "Record observations of plants and wildlife and turn them into a field journal.",
-    level: "School student", first: 11, last: 12, interests: ["Science","Arts","Social impact"], deadline: "23 Feb 2027", label: "Demo listing" },
+    level: "School student", first: 11, last: 12, interests: ["Science", "Arts", "Social impact"], deadline: "23 Feb 2027", label: "Demo listing" },
   { title: "Play by Numbers", type: "Competition", description: "Use match statistics to explain a pattern in your favourite sport.",
-    level: "School student", first: 11, last: 12, interests: ["Sports","Technology"], deadline: "5 Mar 2027", label: "Demo listing" },
+    level: "School student", first: 11, last: 12, interests: ["Sports", "Technology"], deadline: "5 Mar 2027", label: "Demo listing" },
   { title: "First Venture Workshop", type: "Learning program", description: "Sketch a business idea and build a simple budget for it.",
     level: "School student", first: 11, last: 12, interests: ["Business"], deadline: "10 Mar 2027", label: "Demo listing" },
   { title: "Community Design Placement", type: "Internship", description: "Practise interviewing and prototyping by designing a more accessible campus noticeboard.",
-    level: "College student", first: 1, last: 3, interests: ["Arts","Social impact"], deadline: "16 Feb 2027", label: "Demo listing" },
+    level: "College student", first: 1, last: 3, interests: ["Arts", "Social impact"], deadline: "16 Feb 2027", label: "Demo listing" },
   { title: "Open Bench Bursary", type: "Scholarship", description: "Prepare a proposal for a student-built science or engineering prototype.",
-    level: "College student", first: 1, last: 4, interests: ["Science","Technology"], deadline: "28 Feb 2027", label: "Demo listing" },
+    level: "College student", first: 1, last: 4, interests: ["Science", "Technology"], deadline: "28 Feb 2027", label: "Demo listing" },
   { title: "Campus Enterprise Sprint", type: "Competition", description: "Work through pricing and pitch a student-run service.",
-    level: "College student", first: 1, last: 6, interests: ["Business","Social impact"], deadline: "8 Mar 2027", label: "Demo listing" },
+    level: "College student", first: 1, last: 6, interests: ["Business", "Social impact"], deadline: "8 Mar 2027", label: "Demo listing" },
   { title: "Sports Data Studio", type: "Learning program", description: "Explore a sample season of sports data and create a visual report.",
-    level: "College student", first: 1, last: 6, interests: ["Sports","Technology"], deadline: "14 Mar 2027", label: "Demo listing" },
+    level: "College student", first: 1, last: 6, interests: ["Sports", "Technology"], deadline: "14 Mar 2027", label: "Demo listing" },
   { title: "Research Communication Placement", type: "Internship", description: "Turn a research abstract into an illustrated guide for new students.",
-    level: "College student", first: 2, last: 6, interests: ["Science","Arts"], deadline: "22 Mar 2027", label: "Demo listing" }
+    level: "College student", first: 2, last: 6, interests: ["Science", "Arts"], deadline: "22 Mar 2027", label: "Demo listing" }
 ];
 
 // These fictional examples expand the catalogue for browsing and filter demos.
@@ -59,6 +59,18 @@ for (const [type, titleEnding, description] of demoTypes) {
 // Reserved for verified real information. Demo entries deliberately leave these empty.
 for (const item of sampleOpportunities) Object.assign(item, { officialSource: null, lastUpdated: null });
 
+const typeIconPaths = {
+  Scholarship: ["m2 9 10-5 10 5-10 5z", "M6 11v5q6 5 12 0v-5", "M22 9v6"],
+  Internship: ["M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2", "M5 7h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z", "M3 12q9 5 18 0", "M12 12v4"],
+  Competition: ["M7 4h10v5a5 5 0 0 1-10 0z", "M7 6H3v2a4 4 0 0 0 5 4", "M17 6h4v2a4 4 0 0 1-5 4", "M12 14v5", "M8 21h8"],
+  "Learning program": ["M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1z", "M12 6v14"],
+  "Web result": ["M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z", "M2 12h20", "M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"]
+};
+
+function typeIcon(type, size = 14) {
+  return makeSvg(typeIconPaths[type] || typeIconPaths["Learning program"], size);
+}
+
 function assessListing(item, profile) {
   const yearNumber = Number(profile.year.match(/\d+/)[0]);
   const inRange = yearNumber >= item.first && yearNumber <= item.last;
@@ -74,49 +86,131 @@ function assessListing(item, profile) {
 }
 
 function listingContent(match, detailed) {
-  const {item, eligibility, reason, partial} = match;
+  const { item, eligibility, reason, partial } = match;
   const container = document.createElement("div");
+  container.className = "card-inner";
   container.dataset.type = item.type;
-  function append(tag, value, className) {
-    const node = document.createElement(tag);
-    node.textContent = value;
-    if (className) node.className = className;
-    container.append(node);
-    return node;
-  }
-  append("p", item.type + " · " + item.label, "category");
-  const heading = append("h2", item.title);
+
+  const badges = document.createElement("div");
+  badges.className = "card-badges";
+
+  const category = document.createElement("p");
+  category.className = "category";
+  category.append(typeIcon(item.type, 14), document.createTextNode(item.type + " · " + item.label));
+
+  const matchBadge = document.createElement("span");
+  matchBadge.className = "match-badge" + (partial ? " is-partial" : "");
+  matchBadge.textContent = partial ? "Partial match" : "Best match";
+  badges.append(category, matchBadge);
+  container.append(badges);
+
+  const heading = document.createElement("h2");
+  heading.textContent = item.title;
   if (detailed) heading.id = "detail-title";
-  if (detailed) append("p", item.description);
-  append("p", eligibility + " · Deadline " + item.deadline, "listing-meta");
-  append("h3", partial ? "Why this matches in part" : "Why this matches");
-  append("p", reason);
+  container.append(heading);
+
+  const desc = document.createElement("p");
+  desc.className = "card-desc";
+  desc.textContent = item.description;
+  container.append(desc);
+
+  const meta = document.createElement("div");
+  meta.className = "listing-meta";
+  const eligPill = document.createElement("span");
+  eligPill.className = "meta-pill";
+  eligPill.textContent = eligibility;
+  const datePill = document.createElement("span");
+  datePill.className = "meta-pill";
+  datePill.append(
+    makeSvg(["M8 2v4", "M16 2v4", "M3 10h18", "M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"], 13),
+    document.createTextNode("Deadline " + item.deadline)
+  );
+  meta.append(eligPill, datePill);
+  container.append(meta);
+
+  const matchBox = document.createElement("div");
+  matchBox.className = "match-box";
+  const matchHeading = document.createElement("h3");
+  matchHeading.textContent = partial ? "Why this matches in part" : "Why this matches";
+  const matchReason = document.createElement("p");
+  matchReason.textContent = reason;
+  matchBox.append(matchHeading, matchReason);
+  container.append(matchBox);
+
   if (detailed) {
-    append("p", "This fictional listing has no application process. When real listings are added, check the official source for full eligibility and deadlines.");
+    const notice = document.createElement("p");
+    notice.className = "dialog-notice";
+    notice.textContent = "This fictional listing has no application process. When real listings are added, check the official source for full eligibility and deadlines.";
+    container.append(notice);
+    container.append(saveButton(item));
   } else {
-    const button = append("button", "View details →", "details-link");
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "details-link";
     button.setAttribute("aria-label", "View details for " + item.title);
+    button.append(document.createTextNode("View details "), makeSvg(["M5 12h14", "m12 5 7 7-7 7"], 14));
     button.onclick = () => {
       document.getElementById("details").replaceChildren(listingContent(match, true));
       document.getElementById("listing").showModal();
     };
+    actions.append(button, saveButton(item));
+    container.append(actions);
   }
-  container.append(saveButton(item));
+
   return container;
 }
 
 const queryField = document.getElementById("query");
 const typeFilter = document.getElementById("type-filter");
-for (const type of new Set(sampleOpportunities.map(item => item.type))) {
+const matchFilter = document.getElementById("match-filter");
+const typeChips = document.getElementById("type-chips");
+const availableTypes = [...new Set(sampleOpportunities.map(item => item.type))];
+
+for (const type of availableTypes) {
   typeFilter.add(new Option(type, type));
 }
+
+function buildTypeChips() {
+  if (!typeChips) return;
+  const items = ["", ...availableTypes];
+  for (const type of items) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip-btn";
+    btn.dataset.chipType = type;
+    btn.setAttribute("aria-pressed", String(type === ""));
+    if (type) btn.append(typeIcon(type, 14), document.createTextNode(type));
+    else btn.textContent = "All types";
+    btn.addEventListener("click", () => {
+      typeFilter.value = type;
+      filterListings();
+    });
+    typeChips.append(btn);
+  }
+}
+buildTypeChips();
+
+function syncTypeChips() {
+  if (!typeChips) return;
+  for (const btn of typeChips.querySelectorAll("[data-chip-type]")) {
+    btn.setAttribute("aria-pressed", String(btn.dataset.chipType === typeFilter.value));
+  }
+}
+
 let currentMatches = [];
 
 function filterListings() {
+  syncTypeChips();
   const query = queryField.value.trim().toLowerCase();
-  const matches = currentMatches.filter(({item}) => {
+  const onlyBest = matchFilter && matchFilter.value === "best";
+  const matches = currentMatches.filter(match => {
+    const { item, partial } = match;
     const keywords = [item.title, item.type, item.description, ...item.interests].join(" ").toLowerCase();
-    return (!typeFilter.value || item.type === typeFilter.value) && keywords.includes(query);
+    return (!typeFilter.value || item.type === typeFilter.value) &&
+           (!onlyBest || !partial) &&
+           keywords.includes(query);
   });
   const cards = matches.map(match => {
     const card = document.createElement("article");
@@ -135,13 +229,14 @@ function showOpportunities(profile) {
   if (liveRequest) liveRequest.abort();
   liveToggle.checked = false;
   liveSearch.hidden = true;
+  document.querySelector(".browse-panel").hidden = false;
   document.querySelector(".browse-tools").hidden = false;
   liveStatus.textContent = "";
   document.getElementById("profile-line").textContent = [profile.level, profile.year, ...profile.interests].join(" · ");
   currentMatches = sampleOpportunities.filter(item => item.level === profile.level)
     .map(item => assessListing(item, profile))
     .filter(match => match.score > 0)
-    .sort((a,b) => b.score - a.score);
+    .sort((a, b) => b.score - a.score);
   filterListings();
 }
 
@@ -156,6 +251,7 @@ liveSearch.disabled = true;
 liveToggle.addEventListener("change", () => {
   liveSearch.hidden = !liveToggle.checked;
   document.querySelector(".browse-tools").hidden = liveToggle.checked;
+  document.querySelector(".filter-bar").hidden = liveToggle.checked;
   if (liveRequest) liveRequest.abort();
   liveStatus.textContent = liveToggle.checked ? "Select Search the web to find results." : "";
   if (liveToggle.checked) {
@@ -173,8 +269,8 @@ liveSearch.addEventListener("click", async () => {
   try {
     const response = await fetch("/api/search", {
       method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({level: activeProfile.level, year: activeProfile.year, interests: activeProfile.interests}),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ level: activeProfile.level, year: activeProfile.year, interests: activeProfile.interests }),
       signal: controller.signal
     });
     const data = await response.json();
@@ -182,23 +278,32 @@ liveSearch.addEventListener("click", async () => {
     if (!liveToggle.checked || liveRequest !== controller) return;
     const cards = data.results.map(result => {
       const card = document.createElement("article");
+      card.dataset.type = "Web result";
+      const inner = document.createElement("div");
+      inner.className = "card-inner";
+      inner.dataset.type = "Web result";
       const category = document.createElement("p");
       category.className = "category";
-      category.textContent = "Web search result · Unverified";
+      category.append(typeIcon("Web result", 14), document.createTextNode("Web search result · Unverified"));
       const heading = document.createElement("h2");
       heading.textContent = result.title;
       const description = document.createElement("p");
+      description.className = "card-desc";
       description.textContent = result.description || "Open the source for details.";
       const warning = document.createElement("p");
+      warning.className = "dialog-notice";
       warning.textContent = "Found using your education and interests. Check the source for eligibility, dates, and whether it is an official listing.";
+      const actions = document.createElement("div");
+      actions.className = "card-actions";
       const link = document.createElement("a");
       link.href = result.url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.className = "details-link";
       link.textContent = "View source ↗";
-      card.append(category, heading, description, warning, link);
-      card.append(saveButton({title:result.title, type:"Web result", label:"Unverified web result", url:result.url, deadline:""}));
+      actions.append(link, saveButton({ title: result.title, type: "Web result", label: "Unverified web result", url: result.url, deadline: "" }));
+      inner.append(category, heading, description, warning, actions);
+      card.append(inner);
       return card;
     });
     document.getElementById("cards").replaceChildren(...cards);
@@ -212,10 +317,20 @@ liveSearch.addEventListener("click", async () => {
 
 queryField.addEventListener("input", filterListings);
 typeFilter.addEventListener("change", filterListings);
-document.getElementById("close-listing").onclick = () => document.getElementById("listing").close();
+if (matchFilter) matchFilter.addEventListener("change", filterListings);
+
+const listingDialog = document.getElementById("listing");
+document.getElementById("close-listing").onclick = () => listingDialog.close();
+const closeListingX = document.getElementById("close-listing-x");
+if (closeListingX) closeListingX.onclick = () => listingDialog.close();
+listingDialog.addEventListener("click", event => {
+  if (event.target === listingDialog) listingDialog.close();
+});
+
 document.getElementById("clear-filters").onclick = () => {
   queryField.value = "";
   typeFilter.value = "";
+  if (matchFilter) matchFilter.value = "all";
   filterListings();
   queryField.focus();
 };

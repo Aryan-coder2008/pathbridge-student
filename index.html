@@ -3,8 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbfaf6">
+  <meta name="theme-color" content="#faf8f3">
   <title>PathBridge · Student onboarding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    try {
+      if (localStorage.getItem("pathbridge-theme") === "dark") {
+        document.documentElement.dataset.theme = "dark";
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#0e2220");
+      }
+    } catch {}
+  </script>
   <link rel="stylesheet" href="styles.css">
   <script src="planner.js" defer></script>
   <script src="opportunities.js" defer></script>
@@ -12,179 +23,489 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header><div class="bar wrap">
-    <a class="brand" href="#welcome" aria-label="PathBridge home"><span class="mark" aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/></svg></span>PathBridge</a>
-    <nav aria-label="Main navigation"><a href="#welcome">Welcome</a><a href="#guide">How it works</a></nav>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
-  </div></header>
+
+  <header class="site-header">
+    <div class="bar wrap">
+      <div class="brand-group">
+        <a class="brand" href="#welcome" aria-label="PathBridge home">
+          <span class="mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/>
+            </svg>
+          </span>
+          <span class="brand-name">PathBridge</span>
+        </a>
+        <span class="status" aria-label="Prototype mode"><i></i> Sample prototype</span>
+      </div>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#welcome">Welcome</a>
+        <a href="#guide">How it works</a>
+        <a href="#profile" id="nav-profile">Profile</a>
+        <a href="#dashboard" id="nav-discover" hidden>Discover</a>
+        <a href="#planner" id="nav-saved" hidden>Saved <span class="nav-count" id="nav-saved-count">0</span></a>
+      </nav>
+
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+        <svg class="theme-icon theme-icon-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+        <svg class="theme-icon theme-icon-sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+        </svg>
+        <span id="theme-label">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
   <main class="wrap" id="main" tabindex="-1">
     <section id="welcome">
-      <a id="return-saved" href="#planner" hidden>Open saved opportunities →</a>
+      <div class="resume-bar">
+        <a id="return-saved" href="#planner" hidden>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+          </svg>
+          <span>Open saved opportunities</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
       <div class="hero">
         <div class="intro">
           <div class="eyebrow"><i></i> Your opportunity guide</div>
           <h1 tabindex="-1">Your next step as a <em>student.</em></h1>
           <p class="lead">Looking for a scholarship after Class 12, a college internship, or a competition in a subject you love? Listings are scattered across different sites. Start with your grade or year and the interests you want to explore.</p>
-          <a class="button" href="#profile">Build my student profile <span aria-hidden="true">→</span></a>
-          <p class="note"><span aria-hidden="true">ⓘ</span> This prototype uses sample information.</p>
+          <div class="hero-actions">
+            <a class="button" href="#profile">Build my student profile <span aria-hidden="true">→</span></a>
+            <a class="button-secondary" href="#guide">See how it works</a>
+          </div>
+          <p class="note">
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
+            </svg>
+            <span>This prototype uses sample information. Preferences stay in your browser.</span>
+          </p>
         </div>
+
         <figure class="scene" aria-label="Student opportunity categories">
-          <img src="assets/student-pack.webp" data-dark-src="assets/student-pack-dark.webp" width="1024" height="768" alt="" fetchpriority="high">
-          <span class="tag tag-0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5zM6 11v5q6 5 12 0v-5M22 9v6"/></svg>Scholarships</span>
-          <span class="tag tag-1"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12q9 5 18 0M12 12v4"/></svg>Internships</span>
-          <span class="tag tag-2"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3v2a4 4 0 0 0 5 4m9-6h4v2a4 4 0 0 1-5 4M12 14v5m-4 2h8"/></svg>Competitions</span>
-          <span class="tag tag-3"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/></svg>Learning programs</span>
+          <div class="scene-stage">
+            <img src="assets/student-pack.webp" data-dark-src="assets/student-pack-dark.webp" width="1024" height="768" alt="" fetchpriority="high">
+          </div>
+          <div class="scene-tags">
+            <span class="tag tag-0" data-cat="Scholarship">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5zM6 11v5q6 5 12 0v-5M22 9v6"/></svg>
+              <span>Scholarships</span>
+            </span>
+            <span class="tag tag-1" data-cat="Internship">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12q9 5 18 0M12 12v4"/></svg>
+              <span>Internships</span>
+            </span>
+            <span class="tag tag-2" data-cat="Competition">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3v2a4 4 0 0 0 5 4m9-6h4v2a4 4 0 0 1-5 4M12 14v5m-4 2h8"/></svg>
+              <span>Competitions</span>
+            </span>
+            <span class="tag tag-3" data-cat="Learning program">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/></svg>
+              <span>Learning programs</span>
+            </span>
+          </div>
         </figure>
       </div>
+
+      <div class="scope-strip" aria-label="Prototype scope highlights">
+        <div class="scope-item">
+          <span class="scope-value">Grades 11–12 &amp; College</span>
+          <span class="scope-label">Tailored by stage and academic year</span>
+        </div>
+        <div class="scope-item">
+          <span class="scope-value">210 Sample Listings</span>
+          <span class="scope-label">Across 4 opportunity formats and 7 interests</span>
+        </div>
+        <div class="scope-item">
+          <span class="scope-value">Practice Checklists</span>
+          <span class="scope-label">Local-only saving and step tracking</span>
+        </div>
+      </div>
+
       <section id="guide" aria-labelledby="guide-title">
-        <div class="eyebrow"><i></i> How it works</div>
-        <h2 id="guide-title" tabindex="-1">Three steps to get started.</h2>
+        <div class="section-head">
+          <div>
+            <div class="eyebrow"><i></i> How it works</div>
+            <h2 id="guide-title" tabindex="-1">Three steps to get started.</h2>
+          </div>
+          <a class="guide-cta" href="#profile">Start now <span aria-hidden="true">→</span></a>
+        </div>
         <ol class="steps">
-          <li><span class="icon" aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg></span><div><h3>Tell us where you are</h3><p>Start with your education level and current grade or year.</p></div></li>
-          <li><span class="icon" aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/></svg></span><div><h3>Pick your interests</h3><p>Choose the subjects and activities you’d like to explore.</p></div></li>
-          <li><span class="icon" aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8 12 3 3 5-6"/></svg></span><div><h3>Review your profile</h3><p>Check your preferences and make them feel right for you.</p></div></li>
+          <li>
+            <span class="icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg>
+            </span>
+            <div class="step-copy">
+              <h3>Tell us where you are</h3>
+              <p>Start with your education level and current grade or year, plus an optional region.</p>
+            </div>
+          </li>
+          <li>
+            <span class="icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5z"/></svg>
+            </span>
+            <div class="step-copy">
+              <h3>Pick your interests</h3>
+              <p>Choose the subjects and activities you’d like to explore across disciplines.</p>
+            </div>
+          </li>
+          <li>
+            <span class="icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8 12 3 3 5-6"/></svg>
+            </span>
+            <div class="step-copy">
+              <h3>Review &amp; plan</h3>
+              <p>Browse matching sample listings, save favorites, and track general practice steps.</p>
+            </div>
+          </li>
         </ol>
       </section>
     </section>
-    <section class="panel" id="profile" hidden>
-      <a class="back" href="#welcome">← Back to welcome</a>
-      <div class="eyebrow"><i></i> Student profile</div>
-      <h1 tabindex="-1"><span id="profile-verb">Build</span> your <em>profile.</em></h1>
-      <p class="sub">Choose what fits you today. You can edit your answers after submitting.</p>
-      <div class="profile-art" aria-hidden="true"><img src="assets/pathbridge-scene.webp" alt="" width="1200" height="800"></div>
-      <form novalidate autocomplete="off">
-        <fieldset><legend>Education level</legend><div class="choices" id="levels"></div><p class="error" id="level-error" hidden>Choose your education level to continue.</p></fieldset>
-        <div class="fields">
-          <div><label for="year" id="year-label">Current grade or year</label><select name="year" id="year" required disabled><option value="">Choose education level first</option></select><p class="error" id="year-error" hidden>Choose your current grade or year.</p></div>
-          <div>
-            <label for="region">State or union territory <small>(optional)</small></label>
-            <select name="region" id="region">
-              <option value="">Select state or territory</option>
-              <optgroup label="States">
-                <option>Andhra Pradesh</option>
-                <option>Arunachal Pradesh</option>
-                <option>Assam</option>
-                <option>Bihar</option>
-                <option>Chhattisgarh</option>
-                <option>Goa</option>
-                <option>Gujarat</option>
-                <option>Haryana</option>
-                <option>Himachal Pradesh</option>
-                <option>Jharkhand</option>
-                <option>Karnataka</option>
-                <option>Kerala</option>
-                <option>Madhya Pradesh</option>
-                <option>Maharashtra</option>
-                <option>Manipur</option>
-                <option>Meghalaya</option>
-                <option>Mizoram</option>
-                <option>Nagaland</option>
-                <option>Odisha</option>
-                <option>Punjab</option>
-                <option>Rajasthan</option>
-                <option>Sikkim</option>
-                <option>Tamil Nadu</option>
-                <option>Telangana</option>
-                <option>Tripura</option>
-                <option>Uttar Pradesh</option>
-                <option>Uttarakhand</option>
-                <option>West Bengal</option>
-              </optgroup>
-              <optgroup label="Union territories">
-                <option>Andaman and Nicobar Islands</option>
-                <option>Chandigarh</option>
-                <option>Dadra and Nagar Haveli and Daman and Diu</option>
-                <option>Delhi</option>
-                <option>Jammu and Kashmir</option>
-                <option>Ladakh</option>
-                <option>Lakshadweep</option>
-                <option>Puducherry</option>
-              </optgroup>
-              <option>Outside India</option>
-            </select>
+
+    <section class="panel panel-wide" id="profile" hidden>
+      <div class="profile-layout">
+        <div class="profile-aside">
+          <a class="back" href="#welcome">← Back to welcome</a>
+          <div class="eyebrow"><i></i> Student profile</div>
+          <h1 tabindex="-1"><span id="profile-verb">Build</span> your <em>profile.</em></h1>
+          <p class="sub">Choose what fits you today. You can edit your answers after submitting.</p>
+
+          <div class="art-frame profile-art" aria-hidden="true">
+            <img src="assets/pathbridge-scene.webp" alt="" width="1200" height="800">
           </div>
-          <div>
-            <label for="city">City <small>(optional)</small></label>
-            <select name="city" id="city" disabled>
-              <option value="">Select a state first</option>
-            </select>
+
+          <ul class="aside-checklist" id="profile-progress" aria-label="Profile completion status">
+            <li data-step="level"><span class="step-dot" aria-hidden="true">01</span> Education level</li>
+            <li data-step="year"><span class="step-dot" aria-hidden="true">02</span> Current grade or year</li>
+            <li data-step="interests"><span class="step-dot" aria-hidden="true">03</span> At least one interest</li>
+          </ul>
+        </div>
+
+        <form novalidate autocomplete="off">
+          <div class="error-summary" id="error-summary" role="alert" tabindex="-1" hidden>
+            <div class="error-summary-title">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>
+              </svg>
+              <span>Please complete the required fields</span>
+            </div>
+            <ul id="error-summary-list"></ul>
           </div>
-        </div>
-        <fieldset><legend>Interests</legend><p class="hint" id="interest-hint">Choose one or more.</p><div class="choices" id="interests"></div><p class="error" id="interest-error" hidden>Pick at least one interest to build your profile.</p></fieldset>
-        <button class="button" type="submit"><span id="submit-label">Create my profile</span> <span aria-hidden="true">→</span></button>
-        <p class="note">Your preferences stay in this tab and clear when you refresh.</p>
-        <span class="sr-only" aria-live="polite" id="validation-status"></span>
-      </form>
+
+          <fieldset class="form-section">
+            <legend><span class="legend-num">01</span> Education level <span class="req" aria-hidden="true">*</span></legend>
+            <div class="choices choices-cards" id="levels"></div>
+            <p class="error" id="level-error" hidden>Choose your education level to continue.</p>
+          </fieldset>
+
+          <div class="form-section">
+            <div class="section-label"><span class="legend-num">02</span> Stage &amp; location</div>
+            <div class="fields">
+              <div>
+                <label for="year" id="year-label">Current grade or year <span class="req" aria-hidden="true">*</span></label>
+                <select name="year" id="year" required disabled>
+                  <option value="">Choose education level first</option>
+                </select>
+                <p class="error" id="year-error" hidden>Choose your current grade or year.</p>
+              </div>
+              <div>
+                <label for="region">State or union territory <small>(optional)</small></label>
+                <select name="region" id="region">
+                  <option value="">Select state or territory</option>
+                  <optgroup label="States">
+                    <option>Andhra Pradesh</option>
+                    <option>Arunachal Pradesh</option>
+                    <option>Assam</option>
+                    <option>Bihar</option>
+                    <option>Chhattisgarh</option>
+                    <option>Goa</option>
+                    <option>Gujarat</option>
+                    <option>Haryana</option>
+                    <option>Himachal Pradesh</option>
+                    <option>Jharkhand</option>
+                    <option>Karnataka</option>
+                    <option>Kerala</option>
+                    <option>Madhya Pradesh</option>
+                    <option>Maharashtra</option>
+                    <option>Manipur</option>
+                    <option>Meghalaya</option>
+                    <option>Mizoram</option>
+                    <option>Nagaland</option>
+                    <option>Odisha</option>
+                    <option>Punjab</option>
+                    <option>Rajasthan</option>
+                    <option>Sikkim</option>
+                    <option>Tamil Nadu</option>
+                    <option>Telangana</option>
+                    <option>Tripura</option>
+                    <option>Uttar Pradesh</option>
+                    <option>Uttarakhand</option>
+                    <option>West Bengal</option>
+                  </optgroup>
+                  <optgroup label="Union territories">
+                    <option>Andaman and Nicobar Islands</option>
+                    <option>Chandigarh</option>
+                    <option>Dadra and Nagar Haveli and Daman and Diu</option>
+                    <option>Delhi</option>
+                    <option>Jammu and Kashmir</option>
+                    <option>Ladakh</option>
+                    <option>Lakshadweep</option>
+                    <option>Puducherry</option>
+                  </optgroup>
+                  <option>Outside India</option>
+                </select>
+              </div>
+              <div>
+                <label for="city">City <small>(optional)</small></label>
+                <select name="city" id="city" disabled>
+                  <option value="">Select a state first</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <fieldset class="form-section">
+            <legend><span class="legend-num">03</span> Interests <span class="req" aria-hidden="true">*</span></legend>
+            <p class="hint" id="interest-hint">Choose one or more areas you want to explore.</p>
+            <div class="choices" id="interests"></div>
+            <p class="error" id="interest-error" hidden>Pick at least one interest to build your profile.</p>
+          </fieldset>
+
+          <div class="form-footer">
+            <button class="button" type="submit"><span id="submit-label">Create my profile</span> <span aria-hidden="true">→</span></button>
+            <p class="note">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Your preferences stay in this tab and clear when you refresh.</span>
+            </p>
+          </div>
+          <span class="sr-only" aria-live="polite" id="validation-status"></span>
+        </form>
+      </div>
     </section>
-    <section class="panel" id="ready" hidden>
-      <div class="ready-intro">
-        <div class="ready-check" aria-hidden="true">✓</div>
-        <div class="eyebrow"><i></i> Profile complete</div>
-        <h1 tabindex="-1">Your next chapter <em>starts here.</em></h1>
-        <p class="sub">Thanks for sharing what matters to you. Your profile is ready to explore opportunities shaped around your interests.</p>
-        <div class="ready-art" aria-hidden="true"><img src="assets/pathbridge-scene.webp" alt="" width="1200" height="800"></div>
-      </div>
-      <div class="profile-card">
-        <div class="profile-card-heading">
-          <div><span class="profile-card-kicker">YOUR STARTING POINT</span><h2>Your student profile</h2></div>
-          <span class="profile-card-mark" aria-hidden="true">↗</span>
+
+    <section class="panel panel-wide" id="ready" hidden>
+      <div class="ready-layout">
+        <div class="ready-main">
+          <div class="ready-intro">
+            <div class="ready-check" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <div class="eyebrow"><i></i> Profile complete</div>
+            <h1 tabindex="-1">Your next chapter <em>starts here.</em></h1>
+            <p class="sub">Thanks for sharing what matters to you. Your profile is ready to explore opportunities shaped around your interests.</p>
+          </div>
+
+          <div class="profile-card">
+            <div class="profile-card-heading">
+              <div>
+                <span class="profile-card-kicker">YOUR STARTING POINT</span>
+                <h2>Your student profile</h2>
+              </div>
+              <span class="profile-card-mark" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+              </span>
+            </div>
+            <dl id="summary"></dl>
+            <div class="profile-card-footer">
+              <span>Ready to explore</span>
+              <span aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18m-2.5-6.5-13 13m0-13 13 13"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="ready-actions">
+            <a class="button" href="#dashboard">View opportunities <span aria-hidden="true">→</span></a>
+            <a class="edit-link" href="#profile">Edit profile</a>
+          </div>
+          <p class="ready-note">You can update your profile whenever your interests change.</p>
         </div>
-        <dl id="summary"></dl>
-        <div class="profile-card-footer"><span>Ready to explore</span><span aria-hidden="true">✳</span></div>
+
+        <div class="art-frame ready-art" aria-hidden="true">
+          <img src="assets/pathbridge-scene.webp" alt="" width="1200" height="800">
+          <p class="art-caption">Tailored demo paths &amp; practice plans</p>
+        </div>
       </div>
-      <div class="ready-actions">
-        <a class="button" href="#dashboard">View opportunities <span aria-hidden="true">→</span></a>
-        <a class="edit-link" href="#profile">Edit profile</a>
-      </div>
-      <p class="ready-note">You can update your profile whenever your interests change.</p>
     </section>
+
     <section id="dashboard" hidden>
-      <nav class="dashboard-nav" aria-label="Opportunity views">
-        <a href="#dashboard" aria-current="page">Discover</a>
-        <a href="#planner" id="saved-link">Saved opportunities</a>
-      </nav>
-      <div class="eyebrow"><i></i> Opportunity guide</div>
-      <h1 tabindex="-1">Welcome to your <em>opportunities.</em></h1>
-      <p>Browse fictional listings chosen for your education and interests. All deadlines are examples.</p>
-      <div class="dashboard-art" aria-hidden="true"><img src="assets/pathbridge-scene.webp" alt="" width="1200" height="800"></div>
-      <div class="profile-strip"><span id="profile-line"></span><a href="#profile">Edit profile</a></div>
+      <div class="dashboard-top">
+        <nav class="dashboard-nav" aria-label="Opportunity views">
+          <a href="#dashboard" aria-current="page">Discover</a>
+          <a href="#planner" id="saved-link">Saved opportunities</a>
+        </nav>
+      </div>
+
+      <div class="dashboard-hero">
+        <div class="dashboard-hero-copy">
+          <div class="eyebrow"><i></i> Opportunity guide</div>
+          <h1 tabindex="-1">Welcome to your <em>opportunities.</em></h1>
+          <p class="sub">Browse fictional listings chosen for your education and interests. All deadlines are examples.</p>
+        </div>
+        <div class="art-frame dashboard-art" aria-hidden="true">
+          <img src="assets/pathbridge-scene.webp" alt="" width="1200" height="800">
+        </div>
+      </div>
+
+      <div class="profile-strip">
+        <div class="profile-strip-info">
+          <span class="profile-strip-label">Active profile</span>
+          <span id="profile-line"></span>
+        </div>
+        <a href="#profile">Edit profile</a>
+      </div>
+
       <section class="activity" aria-label="Your progress">
-        <h2>Your progress</h2><p>Prototype activity in this browser, not real-world outcomes.</p>
-        <div class="activity-counts"><p><strong data-activity="shown">0</strong> Opportunities shown after filters</p><p><strong data-activity="saved">0</strong> Opportunities saved</p><p><strong data-activity="completed">0</strong> Included plan steps completed</p></div>
+        <div class="activity-head">
+          <div>
+            <h2>Your progress</h2>
+            <p>Prototype activity in this browser, not real-world outcomes.</p>
+          </div>
+        </div>
+        <div class="activity-counts">
+          <div class="metric-tile">
+            <span class="metric-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <p><strong data-activity="shown">0</strong><span>Opportunities shown after filters</span></p>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+            </span>
+            <p><strong data-activity="saved">0</strong><span>Opportunities saved</span></p>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            </span>
+            <p><strong data-activity="completed">0</strong><span>Included plan steps completed</span></p>
+          </div>
+        </div>
       </section>
+
       <div class="live-controls" hidden>
         <label><input type="checkbox" id="live-toggle"> Search live opportunities with Firecrawl</label>
         <p>When you search, your education level, grade or year, and interests are sent to Firecrawl. Check each source for eligibility and deadlines.</p>
         <button class="button" id="live-search" type="button" hidden>Search the web</button>
         <p id="live-status" role="status"></p>
       </div>
-      <div class="browse-tools">
-        <label>Search opportunities<input id="query" type="search" placeholder="Try science or design"></label>
-        <label>Opportunity type<select id="type-filter"><option value="">All types</option></select></label>
+
+      <div class="browse-panel">
+        <div class="browse-tools">
+          <label class="search-field">
+            <span>Search opportunities</span>
+            <span class="input-wrap">
+              <svg class="input-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="query" type="search" placeholder="Try science, design, or robotics">
+            </span>
+          </label>
+          <label>
+            <span>Opportunity type</span>
+            <select id="type-filter"><option value="">All types</option></select>
+          </label>
+          <label>
+            <span>Match quality</span>
+            <select id="match-filter">
+              <option value="all">All matches</option>
+              <option value="best">Best matches only</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="filter-bar">
+          <div class="type-chips" id="type-chips" role="group" aria-label="Quick filter by opportunity type"></div>
+          <p id="result-count" role="status"></p>
+        </div>
       </div>
-      <p id="result-count" role="status"></p>
+
       <div id="cards"></div>
-      <div id="empty" hidden><h2>No opportunities found</h2><p>Try a different keyword or clear the filters to see your sample listings.</p><button class="button" id="clear-filters">Clear filters</button></div>
-      <dialog id="listing" aria-labelledby="detail-title"><div id="details"></div><button class="button" id="close-listing">Close details</button></dialog>
+
+      <div id="empty" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M8 11h6"/></svg>
+        </div>
+        <h2>No opportunities found</h2>
+        <p>Try a different keyword or clear the filters to see your sample listings.</p>
+        <button class="button" id="clear-filters" type="button">Clear filters</button>
+      </div>
+
+      <dialog id="listing" aria-labelledby="detail-title">
+        <div class="dialog-shell">
+          <button class="dialog-close" id="close-listing-x" type="button" aria-label="Close details">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+          <div id="details"></div>
+          <div class="dialog-footer">
+            <button class="button" id="close-listing" type="button">Close details</button>
+          </div>
+        </div>
+      </dialog>
     </section>
-    <section class="panel" id="planner" hidden>
-      <a class="back" href="#dashboard">← Browse opportunities</a>
-      <h1 tabindex="-1">Saved <em>opportunities.</em></h1>
-      <p>Plans stay in this browser. Use the checklist for general steps only.</p>
-      <section class="activity" aria-label="Your progress"><h2>Your progress</h2><p>Prototype activity · <strong data-activity="saved">0</strong> opportunities saved · <strong data-activity="completed">0</strong> included plan steps completed.</p></section>
-      <p>Demo plans are practice checklists. Completing a step does not submit an application. Check the official source when real listings are added.</p>
-      <div id="saved-list"></div>
-      <h2>Deadlines</h2><p>Demo dates are examples. Check the official source when real listings are added.</p>
-      <div id="deadline-list"></div>
+
+    <section class="panel panel-planner" id="planner" hidden>
+      <div class="planner-header">
+        <a class="back" href="#dashboard">← Browse opportunities</a>
+        <div class="eyebrow"><i></i> Practice planner</div>
+        <h1 tabindex="-1">Saved <em>opportunities.</em></h1>
+        <p class="sub">Plans stay in this browser. Use the checklist for general steps only.</p>
+      </div>
+
+      <section class="activity activity-compact" aria-label="Your progress">
+        <div class="planner-summary-row">
+          <div>
+            <h2>Your progress</h2>
+            <p>Prototype activity · <strong data-activity="saved">0</strong> opportunities saved · <strong data-activity="completed">0</strong> included plan steps completed.</p>
+          </div>
+          <div class="planner-meter-wrap" id="planner-meter-wrap" hidden>
+            <span class="planner-meter-label" id="planner-meter-text">0% complete</span>
+            <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="planner-meter-fill"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <p class="planner-notice">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span>Demo plans are practice checklists. Completing a step does not submit an application. Check the official source when real listings are added.</span>
+      </p>
+
+      <div class="planner-grid">
+        <div class="planner-main">
+          <div id="saved-list"></div>
+        </div>
+        <aside class="deadlines-panel" aria-labelledby="deadlines-heading">
+          <div class="deadlines-head">
+            <h2 id="deadlines-heading">Deadlines</h2>
+            <p>Demo dates are examples. Check the official source when real listings are added.</p>
+          </div>
+          <div id="deadline-list"></div>
+        </aside>
+      </div>
     </section>
-    <section class="trust-info" aria-labelledby="information-title">
-      <h2 id="information-title">About opportunity information</h2>
-      <p>Current listings and deadlines are fictional examples. Matches explain shared preferences; they do not establish eligibility or guarantee selection. No official sources or update dates have been verified. Check official sources for requirements and deadlines before applying when real listings are added.</p>
-      <h2>How we measure impact</h2>
-      <p>With real opportunities, PathBridge could measure applications started or completed, and interview or selection outcomes students voluntarily report. These future outcomes have not been measured here. Prototype activity counts describe local browsing and checklist activity; they do not show that PathBridge caused an outcome.</p>
-      <p>Create a profile → view matches → save an opportunity → start its checklist in Saved opportunities.</p>
-      <p>Your profile stays in this tab until refresh. Saved opportunities and plans stay in this browser. This demo uses no accounts or analytics. Do not enter private notes or personal documents.</p>
-    </section>
+
+    <footer class="trust-info" aria-labelledby="information-title">
+      <div class="trust-grid">
+        <div class="trust-block">
+          <h2 id="information-title">About opportunity information</h2>
+          <p>Current listings and deadlines are fictional examples. Matches explain shared preferences; they do not establish eligibility or guarantee selection. No official sources or update dates have been verified. Check official sources for requirements and deadlines before applying when real listings are added.</p>
+        </div>
+        <div class="trust-block">
+          <h2>How we measure impact</h2>
+          <p>With real opportunities, PathBridge could measure applications started or completed, and interview or selection outcomes students voluntarily report. These future outcomes have not been measured here. Prototype activity counts describe local browsing and checklist activity; they do not show that PathBridge caused an outcome.</p>
+        </div>
+      </div>
+      <div class="trust-meta">
+        <p class="trust-flow">Create a profile → view matches → save an opportunity → start its checklist in Saved opportunities.</p>
+        <p class="trust-privacy">Your profile stays in this tab until refresh. Saved opportunities and plans stay in this browser. This demo uses no accounts or analytics. Do not enter private notes or personal documents.</p>
+      </div>
+    </footer>
+
     <span class="sr-only" id="save-status" role="status"></span>
   </main>
 </body>
