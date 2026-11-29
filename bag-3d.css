@@ -5,20 +5,48 @@ html.pb-intro-locked {
   scrollbar-gutter: stable;
 }
 
-/* Stack main content above ambient fixed WebGL canvas, below sticky header */
-main#main {
+/* Keep interactive UI content above ambient WebGL canvas without trapping stage frames in a single stacking context */
+.hero .intro,
+.resume-bar,
+.scope-strip,
+#guide,
+.profile-aside > :not(.profile-art),
+#profile form,
+.ready-main,
+.art-caption,
+.dashboard-top,
+.dashboard-hero-copy,
+.profile-strip,
+.activity,
+.live-controls,
+.browse-panel,
+#cards,
+#empty,
+.planner-header,
+.planner-notice,
+.planner-grid,
+.trust-info {
   position: relative;
-  z-index: 2;
+  z-index: 5;
 }
 
-/* Single shared full-viewport WebGL canvas: never interactive, never focusable */
+/* Showcase stage frames sit behind #pb-webgl-canvas so 3D renders cleanly inside them */
+.scene-stage,
+.profile-art,
+.ready-art,
+.dashboard-art {
+  position: relative;
+  z-index: 1;
+}
+
+/* Single shared full-viewport WebGL canvas: above stage frame backdrops (1), below all text & forms (5) */
 #pb-webgl-canvas {
   position: fixed;
   inset: 0;
   width: 100vw;
   height: 100vh;
   pointer-events: none;
-  z-index: 1;
+  z-index: 3;
   display: block;
   opacity: 0;
   transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -26,6 +54,10 @@ main#main {
 
 #pb-webgl-canvas.is-active {
   opacity: 1;
+}
+
+#pb-webgl-canvas.is-drop-top {
+  z-index: 8;
 }
 
 #pb-webgl-canvas.is-intro {
@@ -106,19 +138,71 @@ main#main {
   outline-offset: 3px;
 }
 
-/* Seamless hero handoff: keep static image layout box to avoid CLS; fade bitmap when 3D is live */
+/* Minimal fallback geometric emblem when 3D is inactive or reduced-motion is enabled (no static bag photo) */
+.scene-stage-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--primary);
+  opacity: 0.9;
+}
+
+html.pb-3d-ready .scene-stage-fallback {
+  display: none;
+}
+
 html.pb-3d-ready .scene-stage {
   background: transparent;
 }
 
-html.pb-3d-ready .scene-stage img {
-  opacity: 0;
-  transition: opacity 320ms var(--ease-out);
-}
-
 html.pb-3d-ready .scene-tags {
   position: relative;
-  z-index: 3;
+  z-index: 6;
+}
+
+/* Convert profile/ready/dashboard art frames into clean 3D showcase stages when 3D is live */
+html.pb-3d-ready .profile-art,
+html.pb-3d-ready .ready-art,
+html.pb-3d-ready .dashboard-art {
+  min-height: 204px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: radial-gradient(circle at 50% 48%, var(--bg-tint) 0%, var(--bg-warm) 74%);
+}
+
+html.pb-3d-ready .dashboard-art {
+  min-height: 176px;
+}
+
+html.pb-3d-ready .profile-art img,
+html.pb-3d-ready .ready-art img,
+html.pb-3d-ready .dashboard-art img {
+  display: none;
+}
+
+/* Keep compact 3D stage boxes visible on tablet & mobile for Profile & Opportunities views */
+@media (max-width: 960px) {
+  html.pb-3d-ready .profile-art,
+  html.pb-3d-ready .dashboard-art {
+    display: flex;
+    height: 176px;
+    min-height: 176px;
+    overflow: hidden;
+  }
+
+  html.pb-3d-ready .ready-art {
+    height: 204px;
+    min-height: 204px;
+    overflow: hidden;
+  }
+}
+
+html[data-theme="dark"].pb-3d-ready .profile-art,
+html[data-theme="dark"].pb-3d-ready .ready-art,
+html[data-theme="dark"].pb-3d-ready .dashboard-art {
+  background: radial-gradient(circle at 50% 48%, #1d4039 0%, #152b28 76%);
 }
 
 /* Gentle entrance after section switch pass-through */
@@ -138,10 +222,6 @@ html.pb-3d-ready .scene-tags {
 }
 
 /* Bridge Motif spanning the 3 steps in #guide */
-#guide {
-  position: relative;
-}
-
 .pb-bridge-wrap {
   position: relative;
 }
@@ -224,7 +304,13 @@ html.pb-3d-ready .scene-tags {
     display: none !important;
   }
 
-  html.pb-3d-ready .scene-stage img {
+  .scene-stage-fallback {
+    display: grid !important;
+  }
+
+  .profile-art img,
+  .ready-art img,
+  .dashboard-art img {
     opacity: 1 !important;
   }
 
