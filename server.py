@@ -17,8 +17,6 @@ FILES = {
     "/bag-3d-boot.js": ("bag-3d-boot.js", "text/javascript; charset=utf-8"),
     "/bag-3d.js": ("bag-3d.js", "text/javascript; charset=utf-8"),
     "/bag-3d-models.js": ("bag-3d-models.js", "text/javascript; charset=utf-8"),
-    "/assets/student-pack.webp": ("assets/student-pack.webp", "image/webp"),
-    "/assets/student-pack-dark.webp": ("assets/student-pack-dark.webp", "image/webp"),
     "/assets/pathbridge-scene.webp": ("assets/pathbridge-scene.webp", "image/webp"),
 }
 

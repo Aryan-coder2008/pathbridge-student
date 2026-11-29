@@ -2,12 +2,10 @@ const byId = id => document.getElementById(id);
 const themeToggle = byId("theme-toggle");
 const themeLabel = byId("theme-label");
 const themeMeta = document.querySelector('meta[name="theme-color"]');
-const heroArtwork = document.querySelector(".scene img");
 
 function setTheme(dark) {
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   if (themeMeta) themeMeta.setAttribute("content", dark ? "#0e2220" : "#faf8f3");
-  if (heroArtwork) heroArtwork.src = dark ? heroArtwork.dataset.darkSrc : "assets/student-pack.webp";
   themeToggle.setAttribute("aria-pressed", String(dark));
   if (themeLabel) themeLabel.textContent = dark ? "Light mode" : "Dark mode";
 }
