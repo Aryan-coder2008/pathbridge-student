@@ -1181,7 +1181,7 @@ async function initPathBridge3D() {
     bagRig.root.rotation.y = THREE.MathUtils.lerp(bagRig.root.rotation.y, targetRotY, lerpRate);
     bagRig.root.rotation.x = THREE.MathUtils.lerp(bagRig.root.rotation.x, targetRotX, lerpRate);
     bagRig.shadowMesh.scale.setScalar(1 - idleFloatY * 0.8);
-    bagRig.shadowMesh.material.opacity = 0.55;
+    bagRig.shadowMesh.material.opacity = 0.62;
 
     bagRig.setOpenState({ open: targetOpen, zip: targetZip, pocket: targetPocket });
 

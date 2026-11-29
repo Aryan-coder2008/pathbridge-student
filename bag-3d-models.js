@@ -15,9 +15,9 @@ export function createContactShadowTexture() {
     size * 0.5, size * 0.5, size * 0.08,
     size * 0.5, size * 0.5, size * 0.5
   );
-  grad.addColorStop(0.0, "rgba(14, 34, 32, 0.36)");
-  grad.addColorStop(0.45, "rgba(14, 34, 32, 0.16)");
-  grad.addColorStop(0.8, "rgba(14, 34, 32, 0.04)");
+  grad.addColorStop(0.0, "rgba(14, 34, 32, 0.42)");
+  grad.addColorStop(0.45, "rgba(14, 34, 32, 0.2)");
+  grad.addColorStop(0.8, "rgba(14, 34, 32, 0.06)");
   grad.addColorStop(1.0, "rgba(14, 34, 32, 0.0)");
 
   ctx.fillStyle = grad;
@@ -26,11 +26,11 @@ export function createContactShadowTexture() {
 }
 
 function makeMat(THREE, props) {
-  const { roughness, metalness, satin, ...rest } = props;
+  const { roughness, metalness, satin, shininess = 32, specular = 0xffe4aa, ...rest } = props;
   if (satin || (metalness && metalness > 0.25)) {
     return new THREE.MeshPhongMaterial({
-      shininess: 32,
-      specular: 0xffe4aa,
+      shininess,
+      specular,
       ...rest,
     });
   }
@@ -69,7 +69,14 @@ export function createBackpackRig({ THREE, RoundedBoxGeometry }, palette, qualit
 
   const trackGeo = g => { geos.push(g); return g; };
 
-  mats.bag = makeMat(THREE, { color: palette.bag, roughness: 0.84, metalness: 0.04 });
+  mats.bag = makeMat(THREE, {
+    color: palette.bag,
+    roughness: 0.84,
+    metalness: 0.04,
+    satin: true,
+    specular: 0x233b36,
+    shininess: 16,
+  });
   mats.bagTrim = makeMat(THREE, { color: palette.bagTrim, roughness: 0.86, metalness: 0.04 });
   mats.lining = makeMat(THREE, {
     color: palette.lining,
@@ -216,6 +223,25 @@ export function createBackpackRig({ THREE, RoundedBoxGeometry }, palette, qualit
   );
   frontPocket.position.set(0, 0.36, 0.13);
   frontPocketGroup.add(frontPocket);
+
+  // Fine raised piping makes the padded front pocket read as a separate layer.
+  const pocketPipingCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-0.43, 0.08, 0.274),
+    new THREE.Vector3(-0.49, 0.14, 0.274),
+    new THREE.Vector3(-0.49, 0.58, 0.274),
+    new THREE.Vector3(-0.42, 0.66, 0.274),
+    new THREE.Vector3(0, 0.68, 0.274),
+    new THREE.Vector3(0.42, 0.66, 0.274),
+    new THREE.Vector3(0.49, 0.58, 0.274),
+    new THREE.Vector3(0.49, 0.14, 0.274),
+    new THREE.Vector3(0.43, 0.08, 0.274),
+    new THREE.Vector3(0, 0.06, 0.274),
+  ], true, "centripetal");
+  const pocketPiping = new THREE.Mesh(
+    trackGeo(new THREE.TubeGeometry(pocketPipingCurve, 40, 0.009, 5, true)),
+    mats.bagTrim
+  );
+  frontPocketGroup.add(pocketPiping);
 
   const pocketSeam = new THREE.Mesh(
     trackGeo(makeRoundedBox(THREE, RoundedBoxGeometry, 1.0, 0.032, 0.035, 1, 0.01)),
